@@ -111,7 +111,7 @@ class EmotionCNNModel:
         self.model.compile(
             optimizer=optimizer,
             loss='sparse_categorical_crossentropy',
-            metrics=['accuracy', 'top_2_accuracy']
+            metrics=['accuracy', tf.keras.metrics.SparseTopKCategoricalAccuracy(k=2, name='top_2_accuracy')]
         )
         
         return self.model
@@ -173,7 +173,7 @@ class EmotionCNNModel:
         self.model.compile(
             optimizer=optimizers.Adam(learning_rate=learning_rate),
             loss='sparse_categorical_crossentropy',
-            metrics=['accuracy', 'top_2_accuracy']
+            metrics=['accuracy', tf.keras.metrics.SparseTopKCategoricalAccuracy(k=2, name='top_2_accuracy')]
         )
         
         callbacks_list = self.get_callbacks('emotion_model_finetuned', patience=5)

@@ -1,8 +1,8 @@
 # Configuration file for Emotion Recognition Project
 
 import os
-from dataclasses import dataclass
-from typing import Tuple, Dict, Any
+from dataclasses import dataclass, field
+from typing import Tuple, Dict, Any, List
 
 @dataclass
 class DataConfig:
@@ -41,8 +41,8 @@ class ModelConfig:
     pool_size: Tuple[int, int] = (2, 2)
     
     # Dense layer settings
-    dense_units: list = [512, 256]
-    dropout_rates: list = [0.5, 0.3]
+    dense_units: List[int] = field(default_factory=lambda: [512, 256])
+    dropout_rates: List[float] = field(default_factory=lambda: [0.5, 0.3])
     
     # Regularization
     use_batch_norm: bool = True
@@ -83,11 +83,7 @@ class TrainingConfig:
 @dataclass
 class EvaluationConfig:
     """Evaluation configuration"""
-    metrics: list = None
-    
-    def __post_init__(self):
-        if self.metrics is None:
-            self.metrics = ['accuracy', 'precision', 'recall', 'f1_score']
+    metrics: List[str] = field(default_factory=lambda: ['accuracy', 'precision', 'recall', 'f1_score'])
     
     # Visualization settings
     plot_confusion_matrix: bool = True

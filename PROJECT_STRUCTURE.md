@@ -18,6 +18,13 @@ Emotion_Facial_Recognition/
 │   ├── improved_model.py       # Modern CNN architectures
 │   ├── model_evaluation.py     # Comprehensive evaluation
 │   └── train_emotion_model.py  # Complete training pipeline
+├── 📁 app/                      # 🎭 User Applications
+│   ├── emotion_detector.py     # Core emotion detection module
+│   ├── streamlit_app.py        # Web-based application
+│   ├── desktop_app.py          # Desktop GUI application
+│   ├── app_launcher.py         # Easy launcher for all apps
+│   ├── requirements.txt        # App-specific dependencies
+│   └── README.md               # App documentation
 ├── 📁 outputs/                  # Training results and experiments
 ├── 📁 models/                   # Saved model files
 ├── 📁 logs/                     # Training logs
@@ -39,9 +46,13 @@ Emotion_Facial_Recognition/
 # 1. Install dependencies
 pip install -r requirements.txt
 
-# 2. Run the improved training pipeline
+# 2. Train a model (required for apps)
 cd improved
 python train_emotion_model.py
+
+# 3. Use the emotion detection apps
+cd ../app
+python app_launcher.py
 ```
 
 ### Understanding the Original vs Improved

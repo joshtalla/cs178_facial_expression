@@ -126,6 +126,25 @@ def analyze_data_only():
     
     return data
 
+def launch_emotion_app():
+    """Launch the emotion detection applications"""
+    print("🎭 Launching Emotion Detection Apps")
+    print("=" * 60)
+    
+    # Check if we have app directory
+    app_dir = os.path.join(os.path.dirname(__file__), 'app')
+    if not os.path.exists(app_dir):
+        print("❌ App directory not found!")
+        return
+    
+    # Run the app launcher
+    import subprocess
+    try:
+        subprocess.run([sys.executable, os.path.join(app_dir, 'app_launcher.py')])
+    except Exception as e:
+        print(f"❌ Failed to launch apps: {e}")
+        print("💡 Try running manually: python app/app_launcher.py")
+
 def show_help():
     """Show available commands"""
     print("🎓 Emotion Recognition - Available Commands")
@@ -135,17 +154,25 @@ def show_help():
     print("3. custom_experiment()    - Custom training with your parameters")
     print("4. compare_models()       - Compare different model architectures")
     print("5. analyze_data_only()    - Load and analyze data without training")
-    print("6. show_help()            - Show this help message")
+    print("6. launch_emotion_app()   - 🎭 Launch emotion detection applications")
+    print("7. show_help()            - Show this help message")
     print()
     print("📁 File Organization:")
     print("   - improved/            - ✅ Use these files (latest improvements)")
     print("   - original/            - 🔴 Reference only (original files)")
+    print("   - app/                 - 🎭 User-friendly emotion detection apps")
     print("   - outputs/             - 📊 Training results and experiments")
     print("   - models/              - 💾 Saved model files")
+    print()
+    print("🎭 Emotion Detection Apps:")
+    print("   - Web App (Streamlit)  - Browser-based interface")
+    print("   - Desktop App (tkinter) - Native desktop application")
+    print("   - Console Detector     - Command-line interface")
     print()
     print("📖 For detailed documentation, see:")
     print("   - PROJECT_STRUCTURE.md - Complete project organization")
     print("   - IMPROVEMENTS.md      - Detailed improvement guide")
+    print("   - app/README.md        - Application usage guide")
     print("   - README.md            - Basic project information")
 
 if __name__ == "__main__":
@@ -157,8 +184,9 @@ if __name__ == "__main__":
     
     print("\\n🚀 To get started quickly, run:")
     print("   python main.py")
-    print("   >>> quick_start()")
+    print("   >>> quick_start()  # Train a model")
+    print("   >>> launch_emotion_app()  # Use the trained model")
     
     # For interactive use
     print("\\n💡 Available functions:")
-    print("   quick_start(), full_training(), custom_experiment(), compare_models()")
+    print("   quick_start(), full_training(), custom_experiment(), compare_models(), launch_emotion_app()")

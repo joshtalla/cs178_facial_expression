@@ -179,11 +179,37 @@ def process_uploaded_image(uploaded_file, detector):
         # Convert PIL image to numpy array
         image_array = np.array(image)
         
+        # Create progress bar for processing
+        progress_bar = st.progress(0)
+        status_text = st.empty()
+        
+        # Step 1: Face detection
+        status_text.text("🔍 Detecting faces...")
+        progress_bar.progress(25)
+        
+        # Step 2: Emotion prediction  
+        status_text.text("🎭 Analyzing emotions...")
+        progress_bar.progress(50)
+        
         # Predict emotion
         results = detector.predict_emotion_with_face_detection(image_array)
         
+        # Step 3: Drawing results
+        status_text.text("🎨 Drawing results...")
+        progress_bar.progress(75)
+        
         # Draw emotions on image
         processed_image = detector.draw_emotion_on_image(image_array, results)
+        
+        # Step 4: Complete
+        status_text.text("✅ Processing complete!")
+        progress_bar.progress(100)
+        
+        # Clear progress indicators after a brief pause
+        import time
+        time.sleep(0.5)
+        progress_bar.empty()
+        status_text.empty()
         
         return processed_image, results
         

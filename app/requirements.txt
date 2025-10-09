@@ -7,6 +7,9 @@ opencv-python>=4.8.0
 Pillow>=10.0.0
 numpy>=1.24.0
 
+# Progress bar for better user experience
+tqdm>=4.65.0
+
 # Web application dependencies
 streamlit>=1.28.0
 plotly>=5.15.0

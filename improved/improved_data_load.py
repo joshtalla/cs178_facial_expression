@@ -8,6 +8,7 @@ from PIL import Image, ImageEnhance, ImageFilter
 from collections import defaultdict
 import cv2
 from tensorflow.keras.preprocessing.image import ImageDataGenerator
+from tqdm import tqdm
 import warnings
 warnings.filterwarnings('ignore')
 
@@ -155,37 +156,63 @@ class ImprovedDataLoader:
         labels = []
         class_counts = defaultdict(int)
         
-        # First pass: load all original images
-        print("Loading original images...")
-        for idx, row in self.df.iterrows():
-            if idx % 1000 == 0:
-                print(f"Processing image {idx+1}/{len(self.df)}")
+        # First pass: load all original images with progress bar
+        print("🎭 Loading original images...")
+        with tqdm(total=len(self.df), desc="Processing images", unit="img", 
+                  bar_format="{l_bar}{bar}| {n_fmt}/{total_fmt} [{elapsed}<{remaining}, {rate_fmt}]") as pbar:
             
-            image_array = self.preprocess_image(row['filepath'], augment=False)
-            if image_array is not None:
-                images.append(image_array)
-                labels.append(row['encoded_label'])
-                class_counts[row['encoded_label']] += 1
+            for idx, row in self.df.iterrows():
+                pbar.set_description(f"Processing {os.path.basename(row['filepath'])}")
+                
+                image_array = self.preprocess_image(row['filepath'], augment=False)
+                if image_array is not None:
+                    images.append(image_array)
+                    labels.append(row['encoded_label'])
+                    class_counts[row['encoded_label']] += 1
+                
+                pbar.update(1)
+        
+        print(f"✅ Loaded {len(images)} original images")
         
         # Second pass: augment minority classes if requested
         if augment_minority_classes:
-            print("Augmenting minority classes...")
+            print("🎨 Augmenting minority classes...")
+            
+            # Calculate total augmentations needed
+            total_augmentations = 0
+            augmentation_plan = {}
+            
             for class_idx, class_name in enumerate(self.classes):
                 current_count = class_counts[class_idx]
                 if current_count < min_samples_per_class:
                     needed_samples = min_samples_per_class - current_count
-                    class_images = self.df[self.df['encoded_label'] == class_idx]
+                    augmentation_plan[class_idx] = (class_name, current_count, needed_samples)
+                    total_augmentations += needed_samples
+            
+            if total_augmentations > 0:
+                with tqdm(total=total_augmentations, desc="Augmenting images", unit="aug",
+                          bar_format="{l_bar}{bar}| {n_fmt}/{total_fmt} [{elapsed}<{remaining}, {rate_fmt}]") as pbar:
                     
-                    print(f"Augmenting {class_name}: {current_count} -> {min_samples_per_class}")
-                    
-                    for _ in range(needed_samples):
-                        # Randomly select an image from this class
-                        random_row = class_images.sample(n=1).iloc[0]
-                        augmented_image = self.preprocess_image(random_row['filepath'], augment=True)
+                    for class_idx, (class_name, current_count, needed_samples) in augmentation_plan.items():
+                        pbar.set_description(f"Augmenting {class_name}")
                         
-                        if augmented_image is not None:
-                            images.append(augmented_image)
-                            labels.append(class_idx)
+                        class_images = self.df[self.df['encoded_label'] == class_idx]
+                        print(f"📈 {class_name}: {current_count} → {min_samples_per_class} (+{needed_samples})")
+                        
+                        for _ in range(needed_samples):
+                            # Randomly select an image from this class
+                            random_row = class_images.sample(n=1).iloc[0]
+                            augmented_image = self.preprocess_image(random_row['filepath'], augment=True)
+                            
+                            if augmented_image is not None:
+                                images.append(augmented_image)
+                                labels.append(class_idx)
+                            
+                            pbar.update(1)
+                
+                print(f"✅ Added {total_augmentations} augmented images")
+            else:
+                print("✅ No augmentation needed - all classes have sufficient samples")
         
         images = np.array(images)
         labels = np.array(labels)

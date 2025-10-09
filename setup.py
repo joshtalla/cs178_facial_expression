@@ -14,13 +14,11 @@ def install_requirements():
     print("📦 Installing required packages...")
     
     try:
-        # Try to install from the improved directory first
-        improved_req = os.path.join("improved", "requirements.txt")
-        if os.path.exists(improved_req):
-            subprocess.check_call([sys.executable, "-m", "pip", "install", "-r", improved_req])
-        else:
-            # Fallback to main requirements
-            subprocess.check_call([sys.executable, "-m", "pip", "install", "-r", "requirements.txt"])
+        # Install main requirements
+        subprocess.check_call([sys.executable, "-m", "pip", "install", "-r", "requirements.txt"])
+        
+        # Ensure tqdm is installed for loading bars
+        subprocess.check_call([sys.executable, "-m", "pip", "install", "tqdm>=4.65.0"])
         
         print("✅ Packages installed successfully!")
         return True

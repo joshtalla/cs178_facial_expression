@@ -388,20 +388,32 @@ class EmotionDetectionApp:
             self.image_label.config(image=photo, text="")
             self.image_label.image = photo  # Keep a reference
             
-            # Process image
-            self.status_var.set("Processing image...")
+            # Process image with detailed progress
+            self.status_var.set("🔍 Detecting faces...")
+            self.root.update()  # Force GUI update
             
             # Convert to numpy array
             image_array = np.array(image)
             
+            # Update status for emotion prediction
+            self.status_var.set("🎭 Analyzing emotions...")
+            self.root.update()
+            
             # Predict emotions
             results = self.detector.predict_emotion_with_face_detection(image_array)
+            
+            # Update status for displaying results
+            self.status_var.set("🎨 Preparing results...")
+            self.root.update()
             
             # Display results
             self.display_upload_results(results)
             
             # Update analysis plots
             self.update_results_plots(results)
+            
+            # Final status update
+            self.status_var.set("✅ Analysis complete!")
             
             self.status_var.set(f"Image processed - {len(results)} face(s) analyzed")
             

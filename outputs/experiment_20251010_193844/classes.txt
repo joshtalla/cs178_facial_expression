@@ -1,0 +1,1 @@
+0: angry\n1: contempt\n2: disgusted\n3: fearful\n4: happy\n5: neutral\n6: sad\n7: surprised\n

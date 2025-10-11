@@ -1,0 +1,101 @@
+{
+  "data": {
+    "csv_path": "data/legend.csv",
+    "image_dir": "images",
+    "target_size": [
+      64,
+      64
+    ],
+    "augment_minority_classes": true,
+    "min_samples_per_class": 500,
+    "augmentation_probability": 0.5,
+    "rotation_range": [
+      -15,
+      15
+    ],
+    "brightness_range": [
+      0.8,
+      1.2
+    ],
+    "contrast_range": [
+      0.8,
+      1.2
+    ],
+    "test_size": 0.2,
+    "val_size": 0.2,
+    "random_state": 42,
+    "enable_face_detection": true,
+    "normalize_pixels": true
+  },
+  "model": {
+    "model_type": "custom",
+    "conv_blocks": 4,
+    "initial_filters": 32,
+    "filter_multiplier": 2,
+    "kernel_size": [
+      3,
+      3
+    ],
+    "pool_size": [
+      2,
+      2
+    ],
+    "dense_units": [
+      512,
+      256
+    ],
+    "dropout_rates": [
+      0.5,
+      0.3
+    ],
+    "use_batch_norm": true,
+    "use_global_avg_pooling": true,
+    "base_model": "efficientnet",
+    "freeze_base": true,
+    "fine_tune_epochs": 20,
+    "fine_tune_lr": 1e-05
+  },
+  "training": {
+    "epochs": 100,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "optimizer": "adam",
+    "use_lr_scheduler": true,
+    "lr_patience": 5,
+    "lr_factor": 0.5,
+    "min_lr": 1e-07,
+    "use_early_stopping": true,
+    "early_stopping_patience": 15,
+    "early_stopping_monitor": "val_loss",
+    "use_class_weights": true,
+    "save_best_model": true,
+    "model_checkpoint_monitor": "val_accuracy"
+  },
+  "evaluation": {
+    "metrics": [
+      "accuracy",
+      "precision",
+      "recall",
+      "f1_score"
+    ],
+    "plot_confusion_matrix": true,
+    "plot_roc_curves": true,
+    "plot_precision_recall": true,
+    "plot_training_history": true,
+    "confidence_threshold": 0.6,
+    "show_misclassified_samples": true,
+    "max_samples_to_show": 10
+  },
+  "project": {
+    "project_name": "emotion_recognition",
+    "random_seed": 42,
+    "output_dir": "outputs",
+    "model_save_dir": "models",
+    "logs_dir": "logs",
+    "log_level": "INFO",
+    "save_logs": true,
+    "use_gpu": true,
+    "gpu_memory_growth": true,
+    "set_random_seeds": true
+  }
+}

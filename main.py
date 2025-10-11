@@ -190,3 +190,37 @@ if __name__ == "__main__":
     # For interactive use
     print("\\n💡 Available functions:")
     print("   quick_start(), full_training(), custom_experiment(), compare_models(), launch_emotion_app()")
+    
+    # Check for command line arguments
+    import sys
+    if len(sys.argv) > 1:
+        command = sys.argv[1].lower()
+        
+        if command == "quick":
+            print("\\n🚀 Running quick_start()...")
+            quick_start()
+        elif command == "full":
+            print("\\n🎯 Running full_training()...")
+            full_training()
+        elif command == "app":
+            print("\\n🎭 Launching emotion apps...")
+            launch_emotion_app()
+        elif command == "analyze":
+            print("\\n📊 Running data analysis...")
+            analyze_data_only()
+        elif command == "compare":
+            print("\\n📊 Comparing models...")
+            compare_models()
+        elif command == "help":
+            show_help()
+        else:
+            print(f"\\n❌ Unknown command: {command}")
+            print("Available commands: quick, full, app, analyze, compare, help")
+    else:
+        print("\\n💡 Add a command argument to run functions directly:")
+        print("   python main.py quick     # Run quick_start()")
+        print("   python main.py full      # Run full_training()")
+        print("   python main.py app       # Launch emotion detection apps")
+        print("   python main.py analyze   # Analyze data only")
+        print("   python main.py compare   # Compare different models")
+        print("   python main.py help      # Show detailed help")

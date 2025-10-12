@@ -9,13 +9,13 @@ A high-performance machine learning project for facial emotion classification ac
 pip install -r requirements.txt
 
 # 2. Quick training (5 epochs - for testing)
-python scripts/training.py --quick
+python main.py --quick
 
 # 3. Full training (100 epochs - for best results)
-python scripts/training.py --full
+python main.py --full
 
 # 4. View training results
-python scripts/results.py
+python main.py --results
 ```
 
 ## Multiple Ways to Run
@@ -23,25 +23,32 @@ python scripts/results.py
 ### Command Line Interface
 ```bash
 # Training
-python scripts/training.py --quick       # Quick 5-epoch training
-python scripts/training.py --full       # Full 100-epoch training
-python scripts/training.py --interactive # Interactive training menu
+python main.py --quick               # Quick 5-epoch training
+python main.py --full                # Full 100-epoch training
+python main.py --production          # Production 50-epoch training
+python main.py --training-menu       # Interactive training menu
 
 # Results
-python scripts/results.py --quick       # Quick results summary
-python scripts/results.py --detailed    # Detailed analysis
-python scripts/results.py --interactive # Interactive results menu
+python main.py --results             # Quick results summary
+python main.py --results-detailed    # Detailed analysis
+python main.py --compare             # Compare experiments
 
 # Applications
-python run.py --desktop-app     # Launch desktop GUI
-python run.py --streamlit-app   # Launch web interface
+python main.py --desktop-app         # Launch desktop GUI
+python main.py --web-app             # Launch web interface
+python main.py --main-menu           # Main menu system
 ```
 
-### Direct Scripts
+### Alternative Script Access
 ```bash
-python scripts/training.py     # Training with interactive menu
-python scripts/results.py      # Results with quick summary
-python scripts/launcher.py     # Main menu for all functions
+# Advanced training options
+python scripts/training.py --interactive
+
+# Advanced results analysis
+python scripts/results.py --interactive
+
+# Menu-based launcher
+python scripts/launcher.py
 ```
 
 ## Performance Achievement
@@ -98,48 +105,41 @@ Emotion_Facial_Recognition/
 ## Usage Examples
 
 ### Development Training (5 epochs)
-```python
+```bash
 # Quick testing - runs in ~5 minutes
-python scripts/training.py --quick
-# or
-python scripts/training.py  # Interactive menu
+python main.py --quick
 ```
 
 ### Production Training (100 epochs)
-```python
+```bash
 # Best results - achieves 83.30% accuracy
-python scripts/training.py --full
-# or  
-python main.py --full  # Alternative method
+python main.py --full
 ```
 
 ### View Training Results
-```python
+```bash
 # Display comprehensive results and metrics
-python scripts/results.py
+python main.py --results
 # or detailed analysis
-python scripts/results.py --detailed
+python main.py --results-detailed
 ```
 
 ### Launch Applications
-```python
+```bash
 # Desktop GUI application
-python run.py --desktop-app
+python main.py --desktop-app
 
 # Web-based Streamlit interface
-python run.py --streamlit-app
+python main.py --web-app
 ```
 
 ### Interactive Menus
-```python
+```bash
 # Training menu with options
-python scripts/training.py --interactive
-
-# Results menu with analysis tools
-python scripts/results.py --interactive
+python main.py --training-menu
 
 # Main launcher menu
-python scripts/launcher.py
+python main.py --main-menu
 ```
 
 ## Training Results & Performance
@@ -217,13 +217,13 @@ The model classifies facial expressions into these standardized emotion categori
 ### Results Viewing:
 ```bash
 # View latest training results
-python scripts/results.py
+python main.py --results
 
 # Detailed analysis with plots
-python scripts/results.py --detailed
+python main.py --results-detailed
 
-# Interactive results browser
-python scripts/results.py --interactive
+# Compare all experiments
+python main.py --compare
 ```
 
 ### Output Location:
@@ -233,7 +233,7 @@ All training results are automatically saved to `outputs/experiment_[timestamp]/
 - Visualization plots (.png files)
 - Detailed logs and reports
 
-## 🔬 Data Quality Fixes
+## Data Quality Fixes
 
 ### Original Problems:
 - Inconsistent emotion labels (happiness vs HAPPINESS)
@@ -246,7 +246,7 @@ All training results are automatically saved to `outputs/experiment_[timestamp]/
 - Class weights for proper imbalanced data handling
 - Face detection and cropping for better features
 
-## 🏗️ Architecture Improvements
+## Architecture Improvements
 
 ### Original Issues:
 - Problematic CNN-RNN hybrid for static images
@@ -280,10 +280,10 @@ All training results are automatically saved to `outputs/experiment_[timestamp]/
 ## Development Workflow
 
 ### Quick Development Cycle:
-1. **Test Changes**: `python scripts/training.py --quick` (5-epoch quick test)
+1. **Test Changes**: `python main.py --quick` (5-epoch quick test)
 2. **Modify Config**: Edit settings in `improved/config.py`  
-3. **Full Training**: `python scripts/training.py --full` (production training)
-4. **View Results**: `python scripts/results.py --detailed`
+3. **Full Training**: `python main.py --full` (production training)
+4. **View Results**: `python main.py --results-detailed`
 5. **Deploy Model**: Use saved models from `models/` directory
 
 ### Research & Experimentation:
@@ -336,10 +336,10 @@ python main.py
 ## Next Steps & Future Development
 
 ### Immediate Actions:
-1. **Try the Quick Start**: Run `python scripts/training.py --quick` to see the improvements
-2. **Achieve Best Results**: Use `python scripts/training.py --full` for 83.30% accuracy  
-3. **Explore Results**: Run `python scripts/results.py --detailed` to analyze performance
-4. **Test Applications**: Launch GUI with `python run.py --desktop-app`
+1. **Try the Quick Start**: Run `python main.py --quick` to see the improvements
+2. **Achieve Best Results**: Use `python main.py --full` for 83.30% accuracy  
+3. **Explore Results**: Run `python main.py --results-detailed` to analyze performance
+4. **Test Applications**: Launch GUI with `python main.py --desktop-app`
 
 ### Potential Enhancements:
 1. **Real-time Processing**: Optimize for live webcam emotion detection

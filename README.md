@@ -9,31 +9,39 @@ A high-performance machine learning project for facial emotion classification ac
 pip install -r requirements.txt
 
 # 2. Quick training (5 epochs - for testing)
-python main.py
+python scripts/training.py --quick
 
 # 3. Full training (100 epochs - for best results)
-python main.py --full
+python scripts/training.py --full
 
-# View training results
-python scripts/display_results.py
+# 4. View training results
+python scripts/results.py
 ```
 
 ## Multiple Ways to Run
 
 ### Command Line Interface
 ```bash
-python run.py --quick-start     # Quick 5-epoch training
-python run.py --full-training   # Full 100-epoch training
-python run.py --view-results    # Display latest results
+# Training
+python scripts/training.py --quick       # Quick 5-epoch training
+python scripts/training.py --full       # Full 100-epoch training
+python scripts/training.py --interactive # Interactive training menu
+
+# Results
+python scripts/results.py --quick       # Quick results summary
+python scripts/results.py --detailed    # Detailed analysis
+python scripts/results.py --interactive # Interactive results menu
+
+# Applications
 python run.py --desktop-app     # Launch desktop GUI
 python run.py --streamlit-app   # Launch web interface
 ```
 
 ### Direct Scripts
 ```bash
-python scripts/quick_start.py   # Quick training launcher
-python scripts/train_full.py    # Full training launcher
-python scripts/display_results.py  # Results viewer
+python scripts/training.py     # Training with interactive menu
+python scripts/results.py      # Results with quick summary
+python scripts/launcher.py     # Main menu for all functions
 ```
 
 ## Performance Achievement
@@ -77,10 +85,9 @@ Emotion_Facial_Recognition/
 ├── 📁 outputs/              # Training results
 │   └── [timestamped experiments] # Metrics, plots, logs
 ├── 📁 scripts/              # Utility scripts
-│   ├── quick_start.py       # Quick training launcher
-│   ├── train_full.py        # Full training launcher
-│   ├── display_results.py   # Results visualization
-│   └── view_results.py      # Alternative results viewer
+│   ├── training.py          # Unified training script (quick/full/production)
+│   ├── results.py           # Unified results viewer and analysis
+│   └── launcher.py          # Main menu launcher for all functions
 ├── 📁 original/             # Legacy code (reference only)
 ├── 📁 images/               # Raw facial image data
 ├── main.py                  # Primary entry point
@@ -93,25 +100,25 @@ Emotion_Facial_Recognition/
 ### Development Training (5 epochs)
 ```python
 # Quick testing - runs in ~5 minutes
-python main.py
+python scripts/training.py --quick
 # or
-python scripts/quick_start.py
+python scripts/training.py  # Interactive menu
 ```
 
 ### Production Training (100 epochs)
 ```python
 # Best results - achieves 83.30% accuracy
-python main.py --full
+python scripts/training.py --full
 # or  
-python scripts/train_full.py
+python main.py --full  # Alternative method
 ```
 
 ### View Training Results
 ```python
 # Display comprehensive results and metrics
-python scripts/display_results.py
-# or
-python scripts/view_results.py
+python scripts/results.py
+# or detailed analysis
+python scripts/results.py --detailed
 ```
 
 ### Launch Applications
@@ -123,11 +130,16 @@ python run.py --desktop-app
 python run.py --streamlit-app
 ```
 
-### Custom Training Configuration
+### Interactive Menus
 ```python
-# Modify settings in improved/config.py, then:
-cd improved
-python train_emotion_model.py
+# Training menu with options
+python scripts/training.py --interactive
+
+# Results menu with analysis tools
+python scripts/results.py --interactive
+
+# Main launcher menu
+python scripts/launcher.py
 ```
 
 ## Training Results & Performance
@@ -205,13 +217,13 @@ The model classifies facial expressions into these standardized emotion categori
 ### Results Viewing:
 ```bash
 # View latest training results
-python scripts/display_results.py
+python scripts/results.py
 
-# Alternative results viewer  
-python scripts/view_results.py
+# Detailed analysis with plots
+python scripts/results.py --detailed
 
-# Command-line results access
-python run.py --view-results
+# Interactive results browser
+python scripts/results.py --interactive
 ```
 
 ### Output Location:
@@ -268,10 +280,10 @@ All training results are automatically saved to `outputs/experiment_[timestamp]/
 ## Development Workflow
 
 ### Quick Development Cycle:
-1. **Test Changes**: `python main.py` (5-epoch quick test)
+1. **Test Changes**: `python scripts/training.py --quick` (5-epoch quick test)
 2. **Modify Config**: Edit settings in `improved/config.py`  
-3. **Full Training**: `python main.py --full` (production training)
-4. **View Results**: `python scripts/display_results.py`
+3. **Full Training**: `python scripts/training.py --full` (production training)
+4. **View Results**: `python scripts/results.py --detailed`
 5. **Deploy Model**: Use saved models from `models/` directory
 
 ### Research & Experimentation:
@@ -324,9 +336,9 @@ python main.py
 ## Next Steps & Future Development
 
 ### Immediate Actions:
-1. **Try the Quick Start**: Run `python main.py` to see the improvements
-2. **Achieve Best Results**: Use `python main.py --full` for 83.30% accuracy  
-3. **Explore Results**: Run `python scripts/display_results.py` to analyze performance
+1. **Try the Quick Start**: Run `python scripts/training.py --quick` to see the improvements
+2. **Achieve Best Results**: Use `python scripts/training.py --full` for 83.30% accuracy  
+3. **Explore Results**: Run `python scripts/results.py --detailed` to analyze performance
 4. **Test Applications**: Launch GUI with `python run.py --desktop-app`
 
 ### Potential Enhancements:

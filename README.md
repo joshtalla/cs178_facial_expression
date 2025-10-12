@@ -2,7 +2,7 @@
 
 A high-performance machine learning project for facial emotion classification achieving **83.30% accuracy** with a clean, organized codebase.
 
-## 🚀 Quick Start
+## Quick Start
 
 ```bash
 # 1. Install dependencies
@@ -14,11 +14,11 @@ python main.py
 # 3. Full training (100 epochs - for best results)
 python main.py --full
 
-# 4. View training results
+# View training results
 python scripts/display_results.py
 ```
 
-## 🎯 Multiple Ways to Run
+## Multiple Ways to Run
 
 ### Command Line Interface
 ```bash
@@ -36,7 +36,7 @@ python scripts/train_full.py    # Full training launcher
 python scripts/display_results.py  # Results viewer
 ```
 
-## 🏆 Performance Achievement
+## Performance Achievement
 
 **Major Success**: Improved accuracy from **42.33%** to **83.30%** (96% improvement!)
 
@@ -47,7 +47,7 @@ python scripts/display_results.py  # Results viewer
 | **Architecture** | Poor CNN-RNN | Enhanced CNN + BatchNorm | Modern |
 | **Organization** | Scattered files | Clean structure | Professional |
 
-## 📁 Organized Project Structure
+## Organized Project Structure
 
 ```
 Emotion_Facial_Recognition/
@@ -58,37 +58,37 @@ Emotion_Facial_Recognition/
 ├── 📁 data/                 # Dataset files
 │   ├── 500_picts_satz.csv   # Image metadata
 │   └── legend.csv           # Emotion class mappings
-├── 📁 docs/                 # 📚 All documentation
+├── 📁 docs/                 # All documentation
 │   ├── HOW_TO_RUN.md        # Usage instructions
 │   ├── IMPROVEMENTS.md      # Enhancement history
 │   ├── PROJECT_STRUCTURE.md # Structure guide
 │   └── FINAL_ORGANIZATION.md # Organization summary
-├── 📁 improved/             # ✅ Core ML implementation
+├── 📁 improved/             # Core ML implementation
 │   ├── train_emotion_model.py # Main training pipeline
 │   ├── config.py            # Configuration management
 │   ├── improved_model.py    # CNN architecture
 │   └── model_evaluation.py  # Evaluation tools
-├── 📁 models/               # 🤖 Trained models
+├── 📁 models/               # Trained models
 │   ├── emotion_model_best.h5   # Best performing model (83.30%)
 │   └── emotion_model_final.h5  # Final training result
-├── 📁 notebooks/            # � Jupyter notebooks
+├── 📁 notebooks/            # Jupyter notebooks
 │   ├── improved_emotion_analysis.ipynb
 │   └── data_observation.ipynb
-├── 📁 outputs/              # 📊 Training results
+├── 📁 outputs/              # Training results
 │   └── [timestamped experiments] # Metrics, plots, logs
-├── 📁 scripts/              # 🛠️ Utility scripts  
+├── 📁 scripts/              # Utility scripts
 │   ├── quick_start.py       # Quick training launcher
 │   ├── train_full.py        # Full training launcher
 │   ├── display_results.py   # Results visualization
 │   └── view_results.py      # Alternative results viewer
-├── 📁 original/             # 🔴 Legacy code (reference only)
+├── 📁 original/             # Legacy code (reference only)
 ├── 📁 images/               # Raw facial image data
-├── main.py                  # 🎯 Primary entry point
-├── run.py                   # 🖥️ Command-line interface
-└── requirements.txt         # 📦 Dependencies
+├── main.py                  # Primary entry point
+├── run.py                   # Command-line interface
+└── requirements.txt         # Dependencies
 ```
 
-## 🎯 Usage Examples
+## Usage Examples
 
 ### Development Training (5 epochs)
 ```python
@@ -130,7 +130,7 @@ cd improved
 python train_emotion_model.py
 ```
 
-## 📈 Training Results & Performance
+## Training Results & Performance
 
 ### Latest Achievement (83.30% Accuracy)
 - **Training Data**: ~13,690 facial images with augmentation
@@ -139,15 +139,15 @@ python train_emotion_model.py
 - **Validation**: Comprehensive cross-validation with detailed metrics
 
 ### Key Improvements Implemented:
-- ✅ **Organized Codebase**: Clean directory structure with logical file organization
-- ✅ **Multiple Execution Methods**: Various ways to run training and view results  
-- ✅ **Enhanced CNN Architecture**: Modern design with batch normalization
-- ✅ **Smart Data Augmentation**: Rotation, brightness, contrast adjustments
-- ✅ **Class Weight Balancing**: Handles imbalanced emotion classes
-- ✅ **Early Stopping**: Prevents overfitting, optimizes training time
-- ✅ **Comprehensive Evaluation**: Detailed metrics, confusion matrices, ROC curves
+- **Organized Codebase**: Clean directory structure with logical file organization
+- **Multiple Execution Methods**: Various ways to run training and view results  
+- **Enhanced CNN Architecture**: Modern design with batch normalization
+- **Smart Data Augmentation**: Rotation, brightness, contrast adjustments
+- **Class Weight Balancing**: Handles imbalanced emotion classes
+- **Early Stopping**: Prevents overfitting, optimizes training time
+- **Comprehensive Evaluation**: Detailed metrics, confusion matrices, ROC curves
 
-## 🔧 Configuration & Customization
+## Configuration & Customization
 
 ### Easy Configuration
 Customize training parameters in `improved/config.py`:
@@ -175,7 +175,7 @@ use_class_weights = True           # Handle imbalanced classes
 - **Data Augmentation**: Configurable image transformations
 - **Transfer Learning**: Pre-trained model fine-tuning option
 
-## 🎭 Emotion Classes (8 Categories)
+## Emotion Classes (8 Categories)
 
 The model classifies facial expressions into these standardized emotion categories:
 
@@ -192,7 +192,7 @@ The model classifies facial expressions into these standardized emotion categori
 
 *Note: Class weights are automatically applied to handle the imbalanced distribution.*
 
-## 📊 Comprehensive Evaluation & Results
+## Comprehensive Evaluation & Results
 
 ### Automated Analysis Output:
 - **Accuracy Metrics**: Overall and per-class accuracy scores
@@ -247,7 +247,7 @@ All training results are automatically saved to `outputs/experiment_[timestamp]/
 - Advanced regularization (dropout, weight decay)
 - Learning rate scheduling and early stopping
 
-## 📚 Documentation & Resources
+## Documentation & Resources
 
 ### Complete Documentation Available:
 - **`docs/HOW_TO_RUN.md`** - Detailed usage instructions and troubleshooting
@@ -265,7 +265,7 @@ All training results are automatically saved to `outputs/experiment_[timestamp]/
 - **Web App**: `app/streamlit_app.py` - Browser-based interface  
 - **Detection Module**: `app/emotion_detector.py` - Core detection functionality
 
-## 🛠️ Development Workflow
+## Development Workflow
 
 ### Quick Development Cycle:
 1. **Test Changes**: `python main.py` (5-epoch quick test)
@@ -283,9 +283,9 @@ All training results are automatically saved to `outputs/experiment_[timestamp]/
 ### Application Development:
 1. **Desktop App**: Modify `app/desktop_app.py` for GUI features
 2. **Web Interface**: Enhance `app/streamlit_app.py` for web deployment
-3. **Core Detection**: Extend `app/emotion_detector.py` for new functionality
+- **Core Detection**: Extend `app/emotion_detector.py` for new functionality
 
-## 📋 Requirements & Installation
+## Requirements & Installation
 
 ### System Requirements:
 - **Python**: 3.8+ (3.9+ recommended)
@@ -321,21 +321,21 @@ python main.py
 - **Streamlit** - Web application framework (for web interface)
 - **tkinter** - GUI toolkit (usually included with Python)
 
-## 🎯 Next Steps & Future Development
+## Next Steps & Future Development
 
 ### Immediate Actions:
-1. **🚀 Try the Quick Start**: Run `python main.py` to see the improvements
-2. **📊 Achieve Best Results**: Use `python main.py --full` for 83.30% accuracy  
-3. **🔍 Explore Results**: Run `python scripts/display_results.py` to analyze performance
-4. **🖥️ Test Applications**: Launch GUI with `python run.py --desktop-app`
+1. **Try the Quick Start**: Run `python main.py` to see the improvements
+2. **Achieve Best Results**: Use `python main.py --full` for 83.30% accuracy  
+3. **Explore Results**: Run `python scripts/display_results.py` to analyze performance
+4. **Test Applications**: Launch GUI with `python run.py --desktop-app`
 
 ### Potential Enhancements:
-1. **🎯 Real-time Processing**: Optimize for live webcam emotion detection
-2. **📱 Mobile Deployment**: Create mobile app versions  
-3. **🌐 Web Deployment**: Deploy Streamlit app to cloud platforms
-4. **🧠 Model Improvements**: Experiment with transformer architectures
-5. **📈 Dataset Expansion**: Add more diverse facial images
-6. **🔧 Feature Engineering**: Implement facial landmark detection
+1. **Real-time Processing**: Optimize for live webcam emotion detection
+2. **Mobile Deployment**: Create mobile app versions  
+3. **Web Deployment**: Deploy Streamlit app to cloud platforms
+4. **Model Improvements**: Experiment with transformer architectures
+5. **Dataset Expansion**: Add more diverse facial images
+6. **Feature Engineering**: Implement facial landmark detection
 
 ### Production Deployment:
 1. **Model Export**: Use trained models in `models/` directory
@@ -345,13 +345,13 @@ python main.py
 
 ---
 
-## 🎉 Project Status: **FULLY OPTIMIZED & ORGANIZED**
+## Project Status: **FULLY OPTIMIZED & ORGANIZED**
 
-✅ **Performance**: 83.30% accuracy achieved (96% improvement)  
-✅ **Organization**: Clean, professional directory structure  
-✅ **Accessibility**: Multiple ways to run and interact with the system  
-✅ **Documentation**: Comprehensive guides and examples  
-✅ **Applications**: Desktop and web interfaces ready to use
+**Performance**: 83.30% accuracy achieved (96% improvement)  
+**Organization**: Clean, professional directory structure  
+**Accessibility**: Multiple ways to run and interact with the system  
+**Documentation**: Comprehensive guides and examples  
+**Applications**: Desktop and web interfaces ready to use
 
 **Ready for production use and further development!**
 
